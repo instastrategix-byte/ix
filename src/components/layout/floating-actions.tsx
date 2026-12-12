@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUp, MessageCircle } from "lucide-react";
-import { siteConfig } from "@/constants/site";
+import { ArrowUp } from "lucide-react";
+import { ChatWidget } from "@/components/chat/chat-widget";
 
-/** WhatsApp button + back-to-top, fixed to the viewport corner. */
+/** Site assistant launcher + back-to-top, fixed to the viewport corner. */
 export function FloatingActions() {
   const [visible, setVisible] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 600);
@@ -16,9 +17,9 @@ export function FloatingActions() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-3">
+    <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-center gap-3">
       <AnimatePresence>
-        {visible && (
+        {visible && !chatOpen && (
           <motion.button
             key="top"
             initial={{ opacity: 0, scale: 0.6 }}
@@ -32,15 +33,7 @@ export function FloatingActions() {
           </motion.button>
         )}
       </AnimatePresence>
-      <a
-        href={`https://wa.me/${siteConfig.whatsapp}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-glow transition-transform hover:scale-105"
-      >
-        <MessageCircle className="h-5 w-5" />
-      </a>
+      <ChatWidget onOpenChange={setChatOpen} />
     </div>
   );
 }

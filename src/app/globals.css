@@ -23,7 +23,7 @@
     --muted: 60 5% 96%; /* Soft White: secondary sections, hover fills */
     --muted-foreground: 213 6% 39%; /* Muted Grey, darkened for AA text */
     --icon: 214 26% 41%; /* #4D6584: decorative and supporting icons (5.9:1 on white, 3.3:1 on black) */
-    --btn-border: 202 45% 45.5%; /* #4082A8: border on every Button except ghost */
+    --btn-border: 195 72% 54%; /* #35B4DE: border on every Button except ghost, and card lines */
     --subtle: 213 6% 46%; /* Muted Grey #858A90, deepened to pass AA as placeholder text */
     --border: 198 22% 89%; /* steel-tinted hairline */
     --input: 200 12% 56%; /* form control borders, 3:1 against the page */
@@ -52,7 +52,7 @@
     --muted: 240 4% 11%;
     --muted-foreground: 213 6% 66%;
     --icon: 214 26% 41%; /* #4D6584 */
-    --btn-border: 202 45% 45.5%; /* #4082A8 */
+    --btn-border: 195 72% 54%; /* #35B4DE */
     --subtle: 213 5% 54%;
     --border: 200 7% 17%;
     --input: 200 7% 40%;
@@ -114,7 +114,7 @@
   }
 
   .glass-card {
-    @apply rounded-4xl border border-border/70 bg-card/80 shadow-soft backdrop-blur-xl;
+    @apply rounded-4xl border border-btn-border/60 bg-card/80 shadow-soft backdrop-blur-xl;
   }
 
   /* Shared form control: inputs, selects and textareas across forms and tools. */
@@ -220,10 +220,10 @@
     pointer-events: none;
     background: linear-gradient(
       140deg,
-      hsl(var(--silver) / 0.95),
-      hsl(var(--border)) 30%,
-      hsl(var(--border)) 70%,
-      hsl(var(--silver) / 0.8)
+      hsl(var(--btn-border)),
+      hsl(var(--btn-border) / 0.55) 30%,
+      hsl(var(--btn-border) / 0.55) 70%,
+      hsl(var(--btn-border))
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -301,7 +301,7 @@
     --clay-lo: 0 0% 28%;
     --clay-deep: 0 0% 20%;
     --clay-shadow: 0 0% 0%;
-    background: #3b3b3b;
+    background: #242323;
   }
 
   /*
@@ -311,17 +311,17 @@
    */
   .brand-panel {
     background:
-      radial-gradient(60% 75% at 100% 0%, rgb(64 130 168 / 0.42), transparent 62%),
-      radial-gradient(55% 70% at 0% 100%, rgb(114 150 164 / 0.26), transparent 62%),
-      linear-gradient(155deg, #12242f 0%, #0e1c25 55%, #0a151c 100%);
+      radial-gradient(60% 75% at 100% 0%, rgb(255 255 255 / 0.1), transparent 62%),
+      radial-gradient(55% 70% at 0% 100%, rgb(255 255 255 / 0.05), transparent 62%),
+      #242323;
   }
 
   /* Graphite panel: neutral dark with soft silver light, no blue cast. */
   .graphite-panel {
     background:
-      radial-gradient(60% 75% at 100% 0%, rgb(199 201 204 / 0.18), transparent 62%),
-      radial-gradient(55% 70% at 0% 100%, rgb(245 245 244 / 0.08), transparent 62%),
-      linear-gradient(155deg, #2a2b2d 0%, #1b1c1e 55%, #121314 100%);
+      radial-gradient(60% 75% at 100% 0%, rgb(255 255 255 / 0.1), transparent 62%),
+      radial-gradient(55% 70% at 0% 100%, rgb(255 255 255 / 0.05), transparent 62%),
+      #242323;
   }
 
   /* Diorama parts rise into place once their stage is on screen. */

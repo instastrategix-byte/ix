@@ -54,7 +54,6 @@ export default function PartnersPage() {
       {/* ---------- Hero (highlighted, matching the Partners pill in the navbar) ---------- */}
       <section className="relative overflow-hidden pb-14 pt-32 md:pb-20 md:pt-40">
         <GradientBackdrop />
-        <div aria-hidden className="absolute inset-0 -z-[1] bg-gradient-to-b from-[#F1F2F3] via-[#F7F7F8]/60 to-transparent dark:from-muted/40 dark:via-muted/10" />
         <div aria-hidden className="absolute -left-40 top-24 -z-[1] h-96 w-96 rounded-full bg-btn-border/15 blur-3xl" />
         <Container>
           <Breadcrumbs items={crumbs} />
@@ -111,7 +110,7 @@ export default function PartnersPage() {
       </section>
 
       {/* ---------- Who we partner with ---------- */}
-      <section aria-label="Who we partner with" className="border-y border-border bg-muted/30 py-6">
+      <section aria-label="Who we partner with" className="border-y border-border py-6">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
             <p className="shrink-0 text-xs font-semibold uppercase tracking-wider text-icon">Who we partner with</p>
@@ -127,7 +126,7 @@ export default function PartnersPage() {
       </section>
 
       {/* ---------- Tracks ---------- */}
-      <Section id="tracks" className="scroll-mt-28 bg-muted/30 py-16 md:py-24">
+      <Section id="tracks" className="scroll-mt-28 py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="Ways to partner" title="Choose the partnership that fits how you work" />
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {partnerTracks.map((t, i) => {
@@ -138,7 +137,7 @@ export default function PartnersPage() {
                   id={t.type}
                   className={cn(
                     "relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-4xl p-6 md:p-7",
-                    dark ? "bg-foreground text-background" : "silver-frame bg-card"
+                    dark ? "bg-panel text-background" : "silver-frame bg-card"
                   )}
                 >
                   {dark && <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />}
@@ -196,7 +195,7 @@ export default function PartnersPage() {
       </Section>
 
       {/* ---------- How it works ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="How it works" title="From application to first introduction" />
         <ol className="relative mt-10 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           <span aria-hidden className="absolute left-0 right-0 top-[1.375rem] hidden h-px bg-gradient-to-r from-transparent via-steel/60 to-transparent lg:block" />

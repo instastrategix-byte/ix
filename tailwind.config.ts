@@ -43,6 +43,7 @@ const config: Config = {
         deep: "#0E1C25",
         /** Neutral graphite: base of the graphite panel (see .graphite-panel). */
         graphite: "#161718",
+        panel: "#242323",
         /** Steel-silver scale built from the brand silver and the steel reference palette. */
         silver: {
           50: "#F5F7F8",

@@ -68,7 +68,7 @@ export default function ToolPage({ params }: Params) {
         <ToolRenderer slug={tool.slug} />
       </Section>
 
-      <Section className="bg-muted/30">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-4xl">How this tool works</h2>

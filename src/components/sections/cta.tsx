@@ -12,6 +12,8 @@ export function CTA({
   secondaryLabel = "View pricing",
   secondaryHref = "/pricing",
   note,
+  eyebrow,
+  signoff,
   tone = "default",
 }: {
   title?: string;
@@ -21,6 +23,10 @@ export function CTA({
   secondaryLabel?: string;
   secondaryHref?: string;
   note?: string;
+  /** Small uppercase line above the title. */
+  eyebrow?: string;
+  /** Brand sign-off under the note, e.g. a tagline. */
+  signoff?: { name: string; line: string };
   /** "brand": the deep steel-navy brand panel, dark in both themes. */
   tone?: "default" | "brand";
 }) {
@@ -32,15 +38,20 @@ export function CTA({
           <div
             className={cn(
               "relative overflow-hidden rounded-5xl px-8 py-16 md:px-16 md:py-24",
-              brand ? "dark brand-panel text-foreground" : "bg-foreground text-background"
+              brand ? "dark brand-panel text-foreground" : "bg-panel text-background"
             )}
           >
             <div className="absolute inset-0 bg-grid-dark bg-[size:48px_48px] opacity-20" />
             <div
               aria-hidden
-              className={cn("absolute -right-20 -top-20 h-80 w-80 rounded-full blur-3xl", brand ? "bg-btn-border/25" : "bg-background/10")}
+              className={cn("absolute -right-20 -top-20 h-80 w-80 rounded-full blur-3xl", brand ? "bg-white/10" : "bg-background/10")}
             />
             <div className="relative max-w-2xl">
+              {eyebrow && (
+                <p className={cn("mb-5 text-xs font-semibold uppercase tracking-[0.18em]", brand ? "text-foreground/60" : "text-background/60")}>
+                  {eyebrow}
+                </p>
+              )}
               <h2 className="text-balance font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
                 {title}
               </h2>
@@ -65,6 +76,13 @@ export function CTA({
               </div>
               {note && (
                 <p className={cn("mt-6 text-sm", brand ? "text-foreground/60" : "text-background/60")}>{note}</p>
+              )}
+              {signoff && (
+                <p className={cn("mt-10 border-t pt-6 text-sm", brand ? "border-foreground/15 text-foreground/60" : "border-background/15 text-background/60")}>
+                  <span className={cn("font-display font-semibold tracking-[0.18em]", brand ? "text-foreground" : "text-background")}>{signoff.name}</span>
+                  <span aria-hidden> · </span>
+                  {signoff.line}
+                </p>
               )}
             </div>
           </div>

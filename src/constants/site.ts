@@ -7,14 +7,27 @@ export const siteConfig = {
     "Instastrategix is a premium digital marketing and AI automation agency. We craft SEO, high-converting websites, and intelligent automation that scale brands.",
   url: "https://instastrategix.com",
   ogImage: "https://instastrategix.com/og.png",
-  email: "hello@instastrategix.com",
-  phone: "+1 (555) 010-9000",
-  whatsapp: "15550109000",
+  email: "instastrategix@gmail.com",
+  /** Office address (also used in Organization JSON-LD). */
+  address: {
+    street: "Plot No. 263, Zone-II, behind Rajhansh Hotel, near Sargam Cinema, Maharana Pratap Nagar",
+    locality: "Bhopal",
+    region: "Madhya Pradesh",
+    postalCode: "462016",
+    country: "IN",
+    /** One-line version for tight spaces. */
+    short: "Zone-II, M.P. Nagar, Bhopal 462016",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Plot+No.+263%2C+Zone-II%2C+Maharana+Pratap+Nagar%2C+Bhopal%2C+Madhya+Pradesh+462016",
+  },
   socials: {
+    facebook: "https://www.facebook.com/profile.php?id=61553148242829",
+    instagram: "https://www.instagram.com/the_i.x/",
+    linkedin: "https://www.linkedin.com/in/instastrategix-ix/",
     x: "https://x.com/instastrategix",
-    linkedin: "https://linkedin.com/company/instastrategix",
-    instagram: "https://instagram.com/the_i.x",
-    dribbble: "https://dribbble.com/instastrategix",
+    youtube: "https://www.youtube.com/@thei_ix",
+    pinterest: "https://in.pinterest.com/instastrategix/",
+    quora: "https://www.quora.com/profile/Ix-130",
   },
 } as const;
 
@@ -30,14 +43,15 @@ export const primaryNav: NavLink[] = [
 
 export const footerNav = {
   Services: [
-    { label: "Growth Packages", href: "/services/growth-packages" },
-    { label: "Marketing Strategy", href: "/services/digital-marketing-strategy" },
-    { label: "SEO", href: "/services/seo" },
+    { label: "SEO & AI Search", href: "/services/seo" },
     { label: "Google Ads", href: "/services/google-ads" },
-    { label: "Meta Ads", href: "/services/meta-ads" },
+    { label: "Social Media", href: "/services/social-media" },
     { label: "Website Development", href: "/services/website-development" },
     { label: "AI Automation", href: "/services/ai-automation" },
-    { label: "All 12 services", href: "/services" },
+    { label: "Lead Generation", href: "/services/lead-generation" },
+    { label: "Brand Strategy", href: "/services/branding" },
+    { label: "Growth Packages", href: "/services/growth-packages" },
+    { label: "All services", href: "/services" },
   ],
   Company: [
     { label: "About", href: "/about" },
@@ -56,7 +70,7 @@ export const footerNav = {
     { label: "Industries", href: "/industries" },
     { label: "All resources", href: "/resources" },
   ],
-  Locations: [
+  "Markets we serve": [
     { label: "United Kingdom", href: "/locations#uk" },
     { label: "United States", href: "/locations#usa" },
     { label: "India", href: "/locations#india" },

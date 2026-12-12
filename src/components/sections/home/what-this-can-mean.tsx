@@ -2,19 +2,16 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  BookOpen,
   Bot,
-  Clock,
-  Code2,
-  History,
-  MessageSquare,
-  Package,
-  Radar,
+  Compass,
+  FileText,
+  Globe,
+  Inbox,
+  Megaphone,
   Search,
   Sparkles,
+  Sprout,
+  Target,
   Users,
   Workflow,
   type LucideIcon,
@@ -22,26 +19,20 @@ import {
 import { cn } from "@/lib/utils";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Reveal, StaggerGroup, staggerItem } from "@/components/shared/reveal";
+import { StaggerGroup, staggerItem } from "@/components/shared/reveal";
+import { whyReasons } from "@/data/home";
 
 type Capability = { from: string; fromIcon: LucideIcon; to: string; toIcon: LucideIcon; title: string };
 
-const LEAD: Capability = {
-  from: "Research",
-  fromIcon: Search,
-  to: "Continuous monitoring",
-  toIcon: Radar,
-  title: "Market signals spotted as they happen, not in next quarter's report.",
-};
-
-const CAPABILITIES: Capability[] = [
-  { from: "Ops", fromIcon: Activity, to: "Alerts", toIcon: AlertTriangle, title: "Problems detected early, with a faster response." },
-  { from: "Support", fromIcon: MessageSquare, to: "Context", toIcon: History, title: "Service that remembers every past interaction." },
-  { from: "Docs", fromIcon: BookOpen, to: "Shared", toIcon: Users, title: "Know-how your team and AI can both draw on." },
-  { from: "Code", fromIcon: Code2, to: "Agents", toIcon: Bot, title: "Developers supported by agents that handle the routine." },
-  { from: "Process", fromIcon: Workflow, to: "Connected", toIcon: Sparkles, title: "Workflows that act across systems, not inside one." },
-  { from: "Software", fromIcon: Package, to: "New product", toIcon: Sparkles, title: "Products built around what was impossible before." },
+/** "Digital challenges rarely exist in isolation." */
+const LINKS: Capability[] = [
+  { from: "Website", fromIcon: Globe, to: "Marketing", toIcon: Megaphone, title: "A website affects marketing." },
+  { from: "Content", fromIcon: FileText, to: "Discovery", toIcon: Search, title: "Content influences discovery." },
+  { from: "Automation", fromIcon: Workflow, to: "Enquiries", toIcon: Inbox, title: "Automation affects how enquiries are handled." },
 ];
+
+/** Icons for `whyReasons`, in order. */
+const REASON_ICONS: LucideIcon[] = [Compass, Sparkles, Target, Bot, Users, Sprout];
 
 /** "from → to" chip pair joined by a flowing connector. */
 function Transform({ c, dark = false }: { c: Capability; dark?: boolean }) {
@@ -116,88 +107,68 @@ function SignalChart({ reduce }: { reduce: boolean }) {
 
 export function WhatThisCanMean() {
   const reduce = !!useReducedMotion();
+  const [lead, ...rest] = whyReasons;
+  const LeadIcon = REASON_ICONS[0];
 
   return (
     <Section className="overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-10 h-[28rem] w-[28rem] rounded-full bg-[#C7C9CC]/25 blur-3xl dark:bg-white/[0.04]" />
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-10 h-[28rem] w-[28rem] rounded-full bg-[#C7C9CC]/25 blur-3xl" />
 
       <SectionHeading
-        title="The goal isn't simply to save time."
-        description="Efficiency matters. The bigger opportunity is capability: doing work that used to be too slow, too expensive or too complex to run by hand."
+        eyebrow="The Instastrategix approach"
+        title="One Partner. A Broader View of Your Business."
+        description="Digital challenges rarely exist in isolation. Each part plays a role in the bigger picture."
       />
 
-      {/* Efficiency vs capability */}
-      <Reveal className="mt-12">
-        <div className="grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.6fr)]">
-          <div className="rounded-3xl border border-border bg-card/60 p-6">
-            <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <Clock className="h-4 w-4 text-icon" aria-hidden /> Efficiency
-            </div>
-            <p className="mt-3 text-lg font-semibold">The same work, done faster.</p>
-            <div className="mt-5 space-y-2" aria-hidden>
-              {[100, 62].map((w, i) => (
-                <div key={i} className="h-2 overflow-hidden rounded-full bg-muted">
-                  <motion.div
-                    className={cn("h-full rounded-full", i ? "bg-steel" : "bg-icon/40")}
-                    initial={{ width: reduce ? `${w}%` : "0%" }}
-                    whileInView={{ width: `${w}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.2 + i * 0.25, ease: "easeOut" }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center justify-center py-1 md:px-2" aria-hidden>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-icon md:rotate-0">
-              <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0" />
-            </span>
-          </div>
-          <div className="btn-corners relative rounded-3xl border border-steel/30 bg-card p-6 shadow-soft [--corner:0.3]">
-            <div className="flex items-center gap-2 text-sm font-medium text-steel-strong">
-              <Sparkles className="h-4 w-4" aria-hidden /> Capability
-            </div>
-            <p className="mt-3 text-lg font-semibold">New work that wasn&apos;t possible before.</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Monitoring, coordination and knowledge at a scale no team could staff by hand.
-            </p>
-          </div>
-        </div>
-      </Reveal>
+      {/* How the parts affect each other */}
+      <StaggerGroup className="mt-12 grid gap-3 md:grid-cols-3">
+        {LINKS.map((c) => (
+          <motion.div key={c.title} variants={staggerItem} className="rounded-3xl border border-border bg-card/70 p-5">
+            <Transform c={c} />
+            <p className="mt-4 text-base font-semibold leading-snug">{c.title}</p>
+          </motion.div>
+        ))}
+      </StaggerGroup>
 
-      {/* Capability bento */}
-      <StaggerGroup className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Reasons bento */}
+      <StaggerGroup className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <motion.article
           variants={staggerItem}
           className="dark brand-panel relative isolate flex flex-col overflow-hidden rounded-3xl p-6 text-snow ring-1 ring-white/10 sm:col-span-2 lg:row-span-2 md:p-8"
         >
           <div aria-hidden className="absolute inset-0 -z-10 bg-grid-dark bg-[size:32px_32px] opacity-40 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_75%)]" />
-          <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-steel/30 blur-3xl" />
-          <Transform c={LEAD} dark />
-          <h3 className="mt-6 max-w-sm text-balance font-display text-2xl font-semibold leading-tight md:text-3xl">{LEAD.title}</h3>
+          <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <LeadIcon className="h-5 w-5 text-snow/85" aria-hidden />
+          </span>
+          <h3 className="mt-6 max-w-sm text-balance font-display text-2xl font-semibold leading-tight md:text-3xl">{lead.title}</h3>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-snow/70 md:text-base">{lead.description}</p>
           <div className="mt-auto pt-8">
             <SignalChart reduce={reduce} />
           </div>
         </motion.article>
 
-        {CAPABILITIES.map((c) => (
-          <motion.article
-            key={c.title}
-            variants={staggerItem}
-            className="group flex flex-col rounded-3xl border border-border bg-card/70 p-5 transition-[border-color,box-shadow] duration-300 hover:border-steel/40 hover:shadow-glow"
-          >
-            <Transform c={c} />
-            <h3 className="mt-5 text-base font-semibold leading-snug">{c.title}</h3>
-          </motion.article>
-        ))}
+        {rest.map((r, i) => {
+          const Icon = REASON_ICONS[i + 1] ?? Sparkles;
+          return (
+            <motion.article
+              key={r.title}
+              variants={staggerItem}
+              className="group flex flex-col rounded-3xl border border-border bg-card/70 p-5 transition-[border-color,box-shadow] duration-300 hover:border-steel/40 hover:shadow-glow"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl icon-tile text-icon">
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+              <h3 className="mt-4 text-base font-semibold leading-snug">{r.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.description}</p>
+            </motion.article>
+          );
+        })}
 
-        <motion.div
-          variants={staggerItem}
-          className="flex items-center rounded-3xl bg-tint p-6 sm:col-span-2 md:p-7"
-        >
+        <motion.div variants={staggerItem} className="flex items-center rounded-3xl bg-tint p-6 sm:col-span-2 lg:col-span-3 md:p-7">
           <p className="text-balance text-lg font-medium leading-relaxed text-foreground md:text-xl">
-            The opportunity is not automating one task. It is{" "}
-            <span className="text-steel-strong">redesigning the system around the work.</span>
+            We bring these capabilities together so that{" "}
+            <span className="text-steel-strong">your digital activities can work towards shared objectives.</span>
           </p>
         </motion.div>
       </StaggerGroup>

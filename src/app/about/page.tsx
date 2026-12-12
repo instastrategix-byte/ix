@@ -135,7 +135,7 @@ export default function AboutPage() {
       </Section>
 
       {/* ---------- What we do ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading size="compact" eyebrow="What we do" title="Twelve services, four jobs" />
           <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">

@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/shared/reveal";
-import { approachSteps } from "@/data/home";
+import { homeProcessSteps } from "@/data/home";
 import { cn } from "@/lib/utils";
 
 const icons: LucideIcon[] = [Search, Lightbulb, Blocks, Rocket, ShieldCheck, LineChart];
@@ -20,17 +20,18 @@ export function OurApproach() {
 
       <div className="relative max-w-2xl">
         <Reveal>
-          <Badge>How we work</Badge>
+          <Badge>A clear process. Shared direction.</Badge>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-6 text-balance font-display text-3xl font-semibold tracking-tight text-gradient sm:text-4xl md:text-5xl">
-            From Strategy to Measurable Progress.
+            From Understanding the Problem to Making Progress.
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Four clear stages, so you always know what we are working on, why
-            it matters and how it will be measured.
+            Good work starts with understanding. We keep our process
+            structured so that priorities, responsibilities and progress
+            remain clear.
           </p>
         </Reveal>
         <ArrowDownRight
@@ -46,7 +47,7 @@ export function OurApproach() {
         />
 
         <div className="space-y-8 md:space-y-4">
-          {approachSteps.map((step, i) => {
+          {homeProcessSteps.map((step, i) => {
             const onRight = i % 2 === 0;
             const Icon = icons[i] ?? Search;
             return (
@@ -85,9 +86,11 @@ export function OurApproach() {
                         </h3>
                       </div>
                     </div>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      {step.description}
-                    </p>
+                    <div className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                      {step.paragraphs.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
                   </div>
                 </Reveal>
               </div>
@@ -95,6 +98,14 @@ export function OurApproach() {
           })}
         </div>
       </div>
+      <Reveal>
+        <div className="relative mx-auto mt-14 max-w-3xl rounded-4xl border border-btn-border/50 bg-card/80 p-6 text-center md:p-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-icon">Our principle</p>
+          <p className="mt-3 text-balance font-display text-lg font-medium leading-relaxed md:text-xl">
+            Clear thinking before execution. Consistent communication throughout. Continuous improvement as the work develops.
+          </p>
+        </div>
+      </Reveal>
     </Section>
   );
 }

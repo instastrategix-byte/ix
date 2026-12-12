@@ -9,7 +9,7 @@ import { values } from "@/data/about";
 /** How we work: six commitments, the first on a dark card for emphasis. */
 export function AboutValues() {
   return (
-    <Section className="bg-muted/30 py-16 md:py-24">
+    <Section className="py-16 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading size="compact" eyebrow="How we work" title="Commitments you can hold us to" />
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -23,7 +23,7 @@ export function AboutValues() {
             variants={staggerItem}
             className={
               i === 0
-                ? "relative overflow-hidden rounded-4xl bg-foreground p-6 text-background"
+                ? "relative overflow-hidden rounded-4xl bg-panel p-6 text-background"
                 : "glass-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-steel/50 hover:shadow-glow"
             }
           >

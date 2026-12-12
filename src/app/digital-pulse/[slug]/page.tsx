@@ -299,7 +299,7 @@ export default async function PulseStoryPage({ params }: Params) {
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="border-t border-border bg-muted/30 py-16 md:py-24">
+        <section aria-labelledby="related" className="border-t border-border py-16 md:py-24">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="related" className="font-display text-3xl font-semibold tracking-tight">Related intelligence</h2>

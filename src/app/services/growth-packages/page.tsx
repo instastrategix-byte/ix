@@ -160,7 +160,7 @@ export default function GrowthPackagesPage() {
                   id={p.id}
                   className={cn(
                     "relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-4xl p-6 md:p-8",
-                    dark ? "bg-foreground text-background" : "silver-frame bg-card"
+                    dark ? "bg-panel text-background" : "silver-frame bg-card"
                   )}
                 >
                   {dark && <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />}
@@ -280,7 +280,7 @@ export default function GrowthPackagesPage() {
       </Section>
 
       {/* ---------- Finder ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading
           size="compact"
           align="center"
@@ -315,7 +315,7 @@ export default function GrowthPackagesPage() {
                   {growthPackages.map((p) => {
                     const dark = p.plan === "scale";
                     return (
-                      <th key={p.id} scope="col" className={cn("p-4 text-center align-bottom", dark && "bg-foreground text-background")}>
+                      <th key={p.id} scope="col" className={cn("p-4 text-center align-bottom", dark && "bg-panel text-background")}>
                         <span className={cn("mx-auto flex h-9 w-9 items-center justify-center rounded-xl", dark ? "bg-background text-foreground" : "icon-tile text-icon")}>
                           <p.icon className="h-4 w-4" aria-hidden />
                         </span>
@@ -352,7 +352,7 @@ export default function GrowthPackagesPage() {
                       {growthPackages.map((p) => {
                         const dark = p.plan === "scale";
                         return (
-                          <td key={p.id} className={cn("px-3 py-3 text-center", dark && "bg-foreground text-background")}>
+                          <td key={p.id} className={cn("px-3 py-3 text-center", dark && "bg-panel text-background")}>
                             <Cell value={cellValue(p, row)} dark={dark} />
                           </td>
                         );
@@ -368,7 +368,7 @@ export default function GrowthPackagesPage() {
                     const dark = p.plan === "scale";
                     const plan = planById.get(p.plan)!;
                     return (
-                      <td key={p.id} className={cn("p-4 text-center", dark && "bg-foreground text-background")}>
+                      <td key={p.id} className={cn("p-4 text-center", dark && "bg-panel text-background")}>
                         <Link
                           href={`/contact?plan=${plan.id}&service=${p.services[0]}#form`}
                           className={cn(
@@ -392,7 +392,7 @@ export default function GrowthPackagesPage() {
           {growthPackages.map((p) => {
             const dark = p.plan === "scale";
             return (
-              <details key={p.id} className={cn("group overflow-hidden rounded-3xl", dark ? "bg-foreground text-background" : "silver-frame bg-card")}>
+              <details key={p.id} className={cn("group overflow-hidden rounded-3xl", dark ? "bg-panel text-background" : "silver-frame bg-card")}>
                 <summary className="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
                   <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", dark ? "bg-background text-foreground" : "icon-tile text-icon")}>
                     <p.icon className="h-4 w-4" aria-hidden />
@@ -429,7 +429,7 @@ export default function GrowthPackagesPage() {
       </Section>
 
       {/* ---------- Why packages ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="Why packages" title="One plan instead of separate services" />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {packageReasons.map((r, i) => (
@@ -468,7 +468,7 @@ export default function GrowthPackagesPage() {
       </Section>
 
       {/* ---------- Playbooks by business type ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading
           size="compact"
           eyebrow="By business type"

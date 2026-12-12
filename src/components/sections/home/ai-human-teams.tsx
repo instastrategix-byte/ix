@@ -18,7 +18,7 @@ const AI_BRINGS = [
 
 export function AIHumanTeams() {
   return (
-    <Section className="bg-muted/30">
+    <Section>
       <SectionHeading
         title="The future of work isn't simply human or AI."
         description="It's both."

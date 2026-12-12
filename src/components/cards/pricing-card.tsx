@@ -10,7 +10,7 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
     <div
       className={cn(
         "relative flex h-full flex-col overflow-hidden rounded-4xl p-7 md:p-8",
-        dark ? "bg-foreground text-background shadow-glow" : "silver-frame bg-card"
+        dark ? "bg-panel text-background shadow-glow" : "silver-frame bg-card"
       )}
     >
       {dark && <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />}

@@ -76,7 +76,7 @@ export function ServicePage({ service, detail }: { service: Service; detail: Ser
               <ul className="mt-6 space-y-4">
                 {detail.signals.map((s) => (
                   <li key={s} className="flex gap-3 text-sm leading-relaxed">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-panel text-background">
                       <Check className="h-3 w-3" aria-hidden />
                     </span>
                     {s}
@@ -128,7 +128,7 @@ export function ServicePage({ service, detail }: { service: Service; detail: Ser
       )}
 
       {/* ---------- Fit ---------- */}
-      <Section id="fit" className={cn(ANCHOR, "bg-muted/30")}>
+      <Section id="fit" className={cn(ANCHOR, "")}>
         <SectionHeading size="compact" eyebrow="Who it's for" title="Built for teams like yours, and honest about who it isn't for" />
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {detail.audience.map((a, i) => (
@@ -141,7 +141,7 @@ export function ServicePage({ service, detail }: { service: Service; detail: Ser
             </Reveal>
           ))}
           <Reveal delay={detail.audience.length * 0.05} className={cn(detail.audience.length === 4 && "md:col-span-2 lg:col-span-2")}>
-            <div className="relative h-full overflow-hidden rounded-4xl bg-foreground p-6 text-background">
+            <div className="relative h-full overflow-hidden rounded-4xl bg-panel p-6 text-background">
               <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />
               <div className="relative">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-background/10">
@@ -169,7 +169,7 @@ export function ServicePage({ service, detail }: { service: Service; detail: Ser
       </Section>
 
       {/* ---------- Process ---------- */}
-      <Section id="process" className={cn(ANCHOR, "bg-muted/30")}>
+      <Section id="process" className={cn(ANCHOR, "")}>
         <Process steps={detail.process} variant={design.process} />
       </Section>
 
@@ -208,7 +208,7 @@ export function ServicePage({ service, detail }: { service: Service; detail: Ser
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <Section id="faq" className={cn(ANCHOR, "bg-muted/30")}>
+      <Section id="faq" className={cn(ANCHOR, "")}>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
           <SectionHeading size="compact" eyebrow="FAQ" title={`${service.title} questions, answered`} />
           <FAQ items={detail.faqs} />
@@ -424,7 +424,7 @@ function Deliverables({ items, variant }: { items: ServiceDetail["deliverables"]
                   <div
                     className={cn(
                       "relative flex h-full flex-col overflow-hidden rounded-4xl border p-6",
-                      dark ? "border-transparent bg-foreground text-background" : "silver-frame border-transparent bg-card"
+                      dark ? "border-transparent bg-panel text-background" : "silver-frame border-transparent bg-card"
                     )}
                   >
                     {dark && <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />}
@@ -462,7 +462,7 @@ function Deliverables({ items, variant }: { items: ServiceDetail["deliverables"]
             <div
               className={cn(
                 "relative h-full overflow-hidden rounded-4xl border p-6 md:p-7",
-                dark ? "border-transparent bg-foreground text-background" : "border-border bg-card"
+                dark ? "border-transparent bg-panel text-background" : "border-border bg-card"
               )}
             >
               {dark && <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />}

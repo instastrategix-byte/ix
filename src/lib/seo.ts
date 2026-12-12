@@ -73,5 +73,13 @@ export const organizationSchema = {
   url: siteConfig.url,
   description: siteConfig.description,
   email: siteConfig.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.locality,
+    addressRegion: siteConfig.address.region,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.country,
+  },
   sameAs: Object.values(siteConfig.socials),
 };

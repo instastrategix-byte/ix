@@ -53,7 +53,7 @@ export default function LocationsPage() {
             <HeroTitle text="Digital marketing for five markets, planned locally" className="mt-5 max-w-2xl lg:text-[2.75rem]" />
             <Reveal delay={0.25}>
               <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground md:text-base">
-                We work remotely with businesses across the UK, the USA, India, Canada and the UAE. Each city page covers how
+                Our only office is in Bhopal, India. We work remotely with businesses across India, the UK, the USA, Canada and the UAE. Each city page covers how
                 buyers there search, the languages and rules that shape campaigns, and where we would start.
               </p>
             </Reveal>
@@ -75,7 +75,7 @@ export default function LocationsPage() {
       </section>
 
       {markets.map((m, mi) => (
-        <Section key={m.id} id={m.id} className={`scroll-mt-28 py-12 md:py-16 ${mi % 2 === 0 ? "bg-muted/30" : ""}`}>
+        <Section key={m.id} id={m.id} className={`scroll-mt-28 py-12 md:py-16 ${mi % 2 === 0 ? "" : ""}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div className="flex items-baseline gap-4">
               <span className="numeral-outline font-display text-3xl font-semibold leading-none">{String(mi + 1).padStart(2, "0")}</span>

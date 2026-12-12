@@ -43,7 +43,7 @@ export default function CareersPage() {
         </div>
       </Section>
 
-      <Section className="bg-muted/30" id="openings">
+      <Section id="openings">
         <SectionHeading eyebrow="Open positions" title="Roles we're hiring for" />
         <div className="mt-12 space-y-4">
           {jobs.map((job, i) => (

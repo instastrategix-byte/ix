@@ -59,7 +59,7 @@ export default function ToolsPage() {
         <ToolsDirectory />
       </Section>
 
-      <Section className="bg-muted/30">
+      <Section>
         <div className="grid gap-4 md:grid-cols-3">
           {PRINCIPLES.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.06}>

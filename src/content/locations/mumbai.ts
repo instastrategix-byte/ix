@@ -59,7 +59,7 @@ export const location: LocationPage = {
     {
       question: "Do you have an office in Mumbai?",
       answer:
-        "No. Our team is based in India and works with Mumbai businesses remotely over video calls, WhatsApp and shared dashboards. We keep Indian Standard Time, so fitting a call around your day is straightforward.",
+        "No. Our team is based in India and works with Mumbai businesses remotely over video calls, email and shared dashboards. We keep Indian Standard Time, so fitting a call around your day is straightforward.",
     },
     {
       question: "Can you run campaigns in Marathi as well as English?",

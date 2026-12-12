@@ -59,7 +59,7 @@ export const location: LocationPage = {
     {
       question: "Do you have an office in Ajman or nearby?",
       answer:
-        "No. We work with Ajman businesses remotely by video call, WhatsApp and email, with shared dashboards so you can check progress whenever you like. Meetings follow UAE working hours.",
+        "No. We work with Ajman businesses remotely by video call and email, with shared dashboards so you can check progress whenever you like. Meetings follow UAE working hours.",
     },
     {
       question: "Is digital marketing worth it for a small Ajman business?",

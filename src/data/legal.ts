@@ -22,6 +22,7 @@ export const legalDocs: Record<string, LegalDoc> = {
         heading: "Information we collect",
         body: [
           "We collect information you provide directly — such as your name, email, and message when you contact us or submit a form.",
+          "If you use the chat assistant on our website, we may store your messages, the page you were on and any details you choose to leave, so our team can reply and improve the assistant. The conversation is kept in your browser tab until you close it.",
           "We also collect limited usage data through analytics to understand how our site is used and to improve it.",
         ],
       },

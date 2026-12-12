@@ -1,87 +1,92 @@
 "use client";
 
-import Link from "next/link";
-import { Inbox, Copy, Database, Bot, Users, CheckCircle2, ArrowRight } from "lucide-react";
+import { Search, Lightbulb, ShieldCheck, MousePointerClick, Globe, Palette, Gauge, Workflow } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { FlowChain } from "@/components/shared/flow-chain";
 
-const OLD_MODEL = [
-  { label: "Enquiry", icon: Inbox },
-  { label: "Copied by hand", icon: Copy },
-  { label: "CRM", icon: Database },
+/** What your audience needs, in order. */
+const AUDIENCE = [
+  { label: "Discover you", icon: Search },
+  { label: "Understand you", icon: Lightbulb },
+  { label: "Trust you", icon: ShieldCheck },
+  { label: "Take the next step", icon: MousePointerClick },
 ];
 
-const NEW_MODEL = [
-  { label: "Enquiry", icon: Inbox },
-  { label: "AI Agent", icon: Bot },
-  { label: "Your Team", icon: Users },
-  { label: "Follow-up Sent", icon: CheckCircle2 },
+/** The bigger picture we look at. */
+const BIGGER_PICTURE = [
+  { label: "How people find your business", icon: Globe },
+  { label: "How your brand communicates", icon: Palette },
+  { label: "How your website performs", icon: Gauge },
+  { label: "How your processes support the customer journey", icon: Workflow },
 ];
 
 export function TheShift() {
   return (
     <Section id="the-shift">
       <SectionHeading
-        eyebrow="AI automation for business"
-        title="Make Your Business Work Smarter with AI."
+        eyebrow="The way we think about growth"
+        title="Marketing Should Do More Than Generate Attention."
       />
 
-      <div className="mt-10 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-        <Reveal>
-          <p>
-            Most teams lose hours every week to work that follows the same
-            pattern: copying enquiries into the CRM, answering the same
-            questions, chasing follow-ups and building reports by hand.
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <p className="font-medium text-foreground">
-            AI automation takes that repetitive work off their plate.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p>
-            We build AI agents and intelligent workflows that qualify leads,
-            route requests, keep systems in sync and draft responses for your
-            team to approve. People stay in charge of the decisions that
-            matter; the routine work simply gets done.
-          </p>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p>
-            The result is faster response times, cleaner data and more of your
-            team&apos;s time spent on customers and growth.
-          </p>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <Link
-            href="/services/ai-automation"
-            className="group inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-4 hover:underline"
-          >
-            Explore AI automation services
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-          </Link>
-        </Reveal>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+        <div className="max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <Reveal>
+            <p>
+              A successful digital presence isn&apos;t built through disconnected campaigns, occasional posts or a website that
+              simply looks good.
+            </p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="font-medium text-foreground">It takes a connected approach.</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p>
+              Your audience needs to discover you, understand what makes your business different, trust what you offer and have a
+              clear reason to take the next step.
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p>That&apos;s where strategy, creative communication and technology work together.</p>
+          </Reveal>
+        </div>
+
+        <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <Reveal delay={0.1}>
+            <p>
+              At Instastrategix, we look at the bigger picture: how people find your business, how your brand communicates, how
+              your website performs and how your internal processes support the customer journey.
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="font-medium text-foreground">
+              The result is a more considered digital ecosystem, built around your business rather than another collection of
+              marketing activities.
+            </p>
+          </Reveal>
+        </div>
       </div>
 
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         <Reveal className="glass-card p-7">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Without automation
-          </p>
+          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">What your audience needs</p>
           <div className="mt-5">
-            <FlowChain items={OLD_MODEL} size="sm" />
+            <FlowChain items={AUDIENCE} size="sm" />
           </div>
         </Reveal>
         <Reveal delay={0.08} className="glass-card p-7">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            With an AI workflow
-          </p>
-          <div className="mt-5">
-            <FlowChain items={NEW_MODEL} size="sm" />
-          </div>
+          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">The bigger picture we look at</p>
+          <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            {BIGGER_PICTURE.map((item) => (
+              <li key={item.label} className="flex items-center gap-2.5 text-sm font-medium text-foreground">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl icon-tile text-icon">
+                  <item.icon className="h-4 w-4" aria-hidden />
+                </span>
+                {item.label}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </Section>

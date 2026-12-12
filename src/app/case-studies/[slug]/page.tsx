@@ -70,7 +70,7 @@ export default function CaseStudyPage({ params }: Params) {
         </div>
       </Section>
 
-      <Section className="bg-muted/30 pt-4">
+      <Section className="pt-4">
         <h2 className="text-2xl font-semibold md:text-3xl">Our process</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {study.process.map((step, i) => (

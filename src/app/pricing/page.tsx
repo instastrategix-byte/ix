@@ -111,7 +111,7 @@ export default function PricingPage() {
       </Section>
 
       {/* ---------- Every plan includes ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading size="compact" eyebrow="Every plan" title="Included whichever plan you choose" />
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -165,7 +165,7 @@ export default function PricingPage() {
       </Section>
 
       {/* ---------- Compare ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="Compare" title="Every plan, side by side" align="center" />
         <Reveal className="mt-10">
           <ComparisonTable />

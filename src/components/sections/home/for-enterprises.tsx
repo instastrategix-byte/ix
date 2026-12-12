@@ -20,7 +20,7 @@ const DIMENSIONS = [
 
 export function ForEnterprises() {
   return (
-    <Section className="bg-muted/30">
+    <Section>
       <SectionHeading
         title="Built around your organisation — not a generic template."
         description="Every business has different:"

@@ -25,6 +25,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { GradientBackdrop } from "@/components/shared/gradient-backdrop";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { OpenChatButton } from "@/components/chat/open-chat-button";
 import { FAQ } from "@/components/shared/faq";
 import { HeroTitle } from "@/components/sections/services/hero-title";
 import { BookingWidget } from "@/components/forms/booking-widget";
@@ -176,7 +177,7 @@ export default function TalkToSalesPage() {
       </Section>
 
       {/* ---------- Agenda ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="On the call" title="What we'll cover" description="A focused conversation, led by your questions." />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {AGENDA.map((a, i) => (
@@ -237,7 +238,7 @@ export default function TalkToSalesPage() {
       </Section>
 
       {/* ---------- FAQ + other channels ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
           <div>
             <SectionHeading size="compact" eyebrow="FAQ" title="Before you book" />
@@ -255,18 +256,15 @@ export default function TalkToSalesPage() {
                   <span className="text-muted-foreground">{siteConfig.email}</span>
                 </span>
               </a>
-              <a
-                href={`https://wa.me/${siteConfig.whatsapp}`}
-                className="silver-frame flex items-center gap-3 rounded-2xl bg-card px-4 py-3.5 text-sm transition-shadow hover:shadow-glow"
-              >
+              <OpenChatButton className="silver-frame flex w-full items-center gap-3 rounded-2xl bg-card px-4 py-3.5 text-left text-sm transition-shadow hover:shadow-glow">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl icon-tile text-icon">
                   <MessageCircle className="h-4 w-4" aria-hidden />
                 </span>
                 <span>
-                  <span className="block font-medium">WhatsApp</span>
-                  <span className="text-muted-foreground">Quick questions</span>
+                  <span className="block font-medium">Chat with us</span>
+                  <span className="text-muted-foreground">Quick questions, answered on this page</span>
                 </span>
-              </a>
+              </OpenChatButton>
               <Button href="/contact" variant="outline" className="mt-2">
                 Send a written brief <ArrowUpRight className="h-4 w-4" />
               </Button>

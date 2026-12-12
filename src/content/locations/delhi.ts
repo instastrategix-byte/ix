@@ -59,7 +59,7 @@ export const location: LocationPage = {
     {
       question: "Do you have an office in Delhi or Gurugram?",
       answer:
-        "No. Our team is based in India and works with Delhi NCR businesses remotely, using video calls, WhatsApp and shared reporting dashboards. Plans and decisions are agreed in writing, so nothing depends on in-person meetings.",
+        "No. Our team is based in India and works with Delhi NCR businesses remotely, using video calls, email and shared reporting dashboards. Plans and decisions are agreed in writing, so nothing depends on in-person meetings.",
     },
     {
       question: "Should we target all of NCR or just Delhi?",

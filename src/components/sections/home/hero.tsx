@@ -48,11 +48,11 @@ export function Hero() {
             >
               <Badge>
                 <Sparkles className="h-3.5 w-3.5" />
-                Digital marketing & AI automation agency
+                Digital marketing · Creative technology · Intelligent automation
               </Badge>
             </motion.div>
 
-            <h1 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
+            <h1 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem] xl:text-[3.75rem]">
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
@@ -60,7 +60,7 @@ export function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  Digital Marketing &amp; AI Automation
+                  Make Your Business Work Smarter.
                 </motion.span>
               </span>
               <span className="block overflow-hidden">
@@ -70,7 +70,7 @@ export function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  Built for Business Growth.
+                  Grow Stronger.
                 </motion.span>
               </span>
             </h1>
@@ -81,9 +81,20 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg"
             >
-              We combine strategic digital marketing, creative technology and
-              intelligent automation to help businesses strengthen their online
-              presence, generate quality leads and run smarter operations.
+              We bring digital marketing, creative production, web development
+              and AI automation together to help businesses build a stronger
+              digital presence and move forward with purpose.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.56 }}
+              className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base"
+            >
+              From getting discovered on Google and creating content that
+              captures attention to building better websites and automating
+              everyday operations, we connect the right people, platforms and
+              technology around your business goals.
             </motion.p>
 
             <motion.div
@@ -93,7 +104,7 @@ export function Hero() {
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <Button href="/contact" size="lg">
-                Book a Strategy Call <ArrowUpRight className="h-4 w-4" />
+                Let&apos;s Discuss Your Project <ArrowUpRight className="h-4 w-4" />
               </Button>
               <Button href="/services" variant="outline" size="lg">
                 Explore Our Services

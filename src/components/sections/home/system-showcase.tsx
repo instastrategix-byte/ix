@@ -171,8 +171,8 @@ export function SystemShowcase() {
             </motion.div>
 
             {/* Readability + depth */}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/55 to-graphite/10" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-graphite/85 via-graphite/30 to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-panel via-panel/55 to-panel/10" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-panel/85 via-panel/30 to-transparent" />
             <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:56px_56px] opacity-30 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
 
             {/* Moving connection lines */}
@@ -264,7 +264,7 @@ export function SystemShowcase() {
                     >
                       <span className="absolute inset-1.5 overflow-hidden rounded-[1.1rem]">
                         <Frame tile={tile} className={cn("transition-transform duration-700", on ? "scale-105" : "scale-100 group-hover:scale-105")} />
-                        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/20 to-transparent" />
+                        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-panel/90 via-panel/20 to-transparent" />
                       </span>
                       <span className="absolute inset-x-4 bottom-3.5 z-10 flex items-center gap-2">
                         <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full backdrop-blur", on ? "bg-snow text-ink" : "bg-white/10 text-snow")}>

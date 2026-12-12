@@ -2,23 +2,18 @@
 
 import type { CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
-import { Activity, AlertTriangle, ClipboardList, Database, FlaskConical, KeyRound, Lock, UserCheck } from "lucide-react";
+import { Activity, Bot, Briefcase, Database, GitMerge, Plug, UserCheck } from "lucide-react";
+import { aiApproach } from "@/data/home";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/shared/reveal";
 import { useArt } from "@/components/sections/services/art/stage";
 import { cn } from "@/lib/utils";
 
-/** The controls every AI system we build is designed around. */
-const CONTROLS = [
-  { icon: Database, title: "Data access", note: "Only what the task needs" },
-  { icon: KeyRound, title: "Permissions", note: "Scoped and revocable" },
-  { icon: UserCheck, title: "Human oversight", note: "Approval where it matters" },
-  { icon: FlaskConical, title: "Evaluation", note: "Tested before launch" },
-  { icon: Activity, title: "Monitoring", note: "Live behaviour checks" },
-  { icon: Lock, title: "Security", note: "Secrets kept protected" },
-  { icon: ClipboardList, title: "Auditability", note: "Every action logged" },
-  { icon: AlertTriangle, title: "Failure handling", note: "Safe fallbacks" },
-];
+/** 06 — our approach to AI: what every automation project considers. */
+const CONTROLS = aiApproach.map((item, i) => ({
+  ...item,
+  icon: [Briefcase, Database, Bot, Plug, GitMerge, UserCheck, Activity][i] ?? Briefcase,
+}));
 
 /* Scene geometry, in viewBox units (1600 × 760). Objects stand on BASE. */
 const BASE = 618;
@@ -344,40 +339,38 @@ export function ResponsibleAI() {
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full border border-btn-border/40 bg-background/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-steel-strong backdrop-blur dark:bg-background/30">
                 <span className="h-1.5 w-1.5 rounded-full bg-btn-border" />
-                Responsible AI
+                Our approach to AI
               </p>
               <h2 className="mx-auto mt-3 max-w-3xl text-balance font-display text-[1.625rem] font-semibold leading-[1.15] tracking-tight sm:text-[2rem] md:text-[2.375rem]">
-                Intelligence without control is not a business system.
+                Intelligent Technology. Responsible Execution.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-                AI systems operating inside real organisations need more than capability. They need appropriate boundaries, and the
-                level of control should match the system&apos;s role and risk.
+                We believe AI should solve real problems, not introduce unnecessary complexity.
+              </p>
+              <p className="mx-auto mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
+                Every automation project starts with the process it needs to improve. We then consider the information, tools,
+                permissions and level of human oversight required to make it useful.
               </p>
             </Reveal>
 
-            <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
+            <ul className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-center gap-y-2">
               {CONTROLS.map((c, i) => (
-                <li
-                  key={c.title}
-                  className={cn(
-                    "border-foreground/10 px-3 py-5",
-                    i % 2 === 1 && "border-l",
-                    i < 6 && "border-b sm:border-b-0",
-                    i % 4 !== 0 && "sm:border-l",
-                    i < 4 && "sm:border-b lg:border-b-0",
-                    i === 4 && "lg:border-l"
-                  )}
-                >
+                <li key={c.title} className={cn("basis-1/2 border-foreground/10 px-3 py-5 sm:basis-1/4 lg:basis-0 lg:flex-1", i > 0 && "lg:border-l")}>
                   <Reveal delay={i * 0.04} className="flex flex-col items-center gap-2.5">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl icon-tile text-icon">
                       <c.icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden />
                     </span>
                     <span className="text-sm font-semibold">{c.title}</span>
-                    <span className="text-xs leading-snug text-muted-foreground">{c.note}</span>
+                    <span className="text-xs leading-snug text-muted-foreground">{c.description}</span>
                   </Reveal>
                 </li>
               ))}
             </ul>
+            <Reveal delay={0.1}>
+              <p className="mx-auto mt-8 max-w-2xl text-balance font-display text-base font-medium text-foreground md:text-lg">
+                The aim is straightforward: technology that fits the way your business needs to work.
+              </p>
+            </Reveal>
           </div>
         </div>
       </Reveal>

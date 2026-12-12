@@ -86,7 +86,7 @@ export function PackageFinder() {
       </div>
 
       {/* Recommendation */}
-      <div className="relative overflow-hidden bg-foreground p-6 text-background md:p-8" aria-live="polite">
+      <div className="relative overflow-hidden bg-panel p-6 text-background md:p-8" aria-live="polite">
         <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />
         <AnimatePresence mode="wait">
           <motion.div

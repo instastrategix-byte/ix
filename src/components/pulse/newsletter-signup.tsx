@@ -46,7 +46,7 @@ export function NewsletterSignup({ variant = "panel", className }: { variant?: "
   const dark = variant === "panel";
 
   return (
-    <div className={cn(dark ? "dark relative overflow-hidden rounded-5xl bg-ink p-8 text-snow md:p-12" : "rounded-4xl border border-border p-6 md:p-8", className)}>
+    <div className={cn(dark ? "dark relative overflow-hidden rounded-5xl bg-panel p-8 text-snow md:p-12" : "rounded-4xl border border-border p-6 md:p-8", className)}>
       {dark && <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />}
       {dark && <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-white/10" />}
       <div className={cn("relative grid gap-8", dark && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center")}>

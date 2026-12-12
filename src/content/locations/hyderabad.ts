@@ -59,7 +59,7 @@ export const location: LocationPage = {
     {
       question: "Do you have an office in Hyderabad?",
       answer:
-        "No. Our team is based in India and supports Hyderabad clients remotely through video calls, WhatsApp updates and shared dashboards, all in the same time zone. Workshops and planning sessions run online, each followed by a written summary.",
+        "No. Our team is based in India and supports Hyderabad clients remotely through video calls, email updates and shared dashboards, all in the same time zone. Workshops and planning sessions run online, each followed by a written summary.",
     },
     {
       question: "Can you create ads in Telugu and Urdu?",

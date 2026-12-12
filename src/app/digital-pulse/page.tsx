@@ -144,7 +144,7 @@ export default async function DigitalPulsePage() {
           <section aria-label="Editor's picks" className="border-t border-border py-16 md:py-24">
             <div className={popular.length ? "grid gap-6 lg:grid-cols-2" : ""}>
               {picks.length > 0 && (
-                <Reveal className="dark rounded-5xl bg-ink p-8 text-snow md:p-12">
+                <Reveal className="dark rounded-5xl bg-panel p-8 text-snow md:p-12">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">Chosen by the desk</p>
                   <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">Editor&apos;s picks</h2>
                   <ol className={popular.length ? "mt-8" : "mt-8 grid gap-x-12 md:grid-cols-2"}>

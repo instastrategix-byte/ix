@@ -29,7 +29,6 @@ export default function PartnerApplyPage() {
 
       <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
         <GradientBackdrop />
-        <div aria-hidden className="absolute inset-0 -z-[1] bg-gradient-to-b from-[#F1F2F3] via-[#F7F7F8]/60 to-transparent dark:from-muted/40 dark:via-muted/10" />
         <div aria-hidden className="absolute -left-40 top-24 -z-[1] h-96 w-96 rounded-full bg-btn-border/15 blur-3xl" />
         <Container>
           <Breadcrumbs items={crumbs} />

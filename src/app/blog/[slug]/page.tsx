@@ -271,7 +271,7 @@ export default function BlogPostPage({ params }: Params) {
         </Container>
       </article>
 
-      <Section className="bg-muted/30">
+      <Section>
         <h2 className="text-2xl font-semibold md:text-3xl">Related reading</h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (

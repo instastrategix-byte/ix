@@ -62,7 +62,7 @@ export default function ServicesPage() {
       />
       <ServicesGrid />
 
-      <Section className="bg-muted/30">
+      <Section>
         <SectionHeading eyebrow="Where to start" title="Start from the outcome, not the service" description="Not sure what you need? Find the goal closest to yours." />
         <ul className="mt-12 divide-y divide-border border-y border-border">
           {STARTING_POINTS.map((p, i) => (

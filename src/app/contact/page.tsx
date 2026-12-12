@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MessageCircle, Clock, ArrowUpRight } from "lucide-react";
+import { Mail, MessageCircle, Clock, ArrowUpRight, MapPin } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { siteConfig } from "@/constants/site";
 import type { FAQItem } from "@/types";
@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
 
 const channels = [
   { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}`, note: "Best for briefs and attachments" },
-  { icon: MessageCircle, label: "WhatsApp", value: siteConfig.phone, href: `https://wa.me/${siteConfig.whatsapp}`, note: "Quick questions" },
+  { icon: MapPin, label: "Office", value: siteConfig.address.short, href: siteConfig.address.mapsUrl, note: "Open in Google Maps" },
   { icon: Clock, label: "Response time", value: "Within 1 business day", note: "Monday to Friday" },
 ];
 
@@ -78,11 +78,19 @@ export default function ContactPage() {
       name: siteConfig.name,
       url: siteConfig.url,
       email: siteConfig.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: siteConfig.address.street,
+        addressLocality: siteConfig.address.locality,
+        addressRegion: siteConfig.address.region,
+        postalCode: siteConfig.address.postalCode,
+        addressCountry: siteConfig.address.country,
+      },
+      sameAs: Object.values(siteConfig.socials),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         email: siteConfig.email,
-        telephone: siteConfig.phone,
       },
     },
   };
@@ -184,7 +192,7 @@ export default function ContactPage() {
       </Section>
 
       {/* ---------- FAQ ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
           <SectionHeading
             size="compact"

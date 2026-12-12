@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowUpRight,
+  BarChart3,
   BookOpen,
   Bot,
   BrainCircuit,
-  Code2,
-  Database,
+  Briefcase,
+  Filter,
   MessageCircle,
+  Plug,
   Repeat,
-  Server,
   ShieldCheck,
-  Users,
   type LucideIcon,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { automationAreas } from "@/data/home";
 import { cn } from "@/lib/utils";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -23,25 +26,19 @@ import { Reveal, StaggerGroup, staggerItem } from "@/components/shared/reveal";
 type StageId = "chatbot" | "automation" | "system";
 
 const STAGES: { id: StageId; icon: LucideIcon; title: string; line: string; caption: string }[] = [
-  { id: "chatbot", icon: MessageCircle, title: "A chatbot", line: "Answers.", caption: "One question in, one answer out." },
-  { id: "automation", icon: Repeat, title: "An automation", line: "Follows a predefined sequence.", caption: "The same fixed steps, every time." },
+  { id: "chatbot", icon: MessageCircle, title: "A chatbot", line: "Can answer a question.", caption: "One question in, one answer out." },
+  { id: "automation", icon: Repeat, title: "A basic automation", line: "Can follow a predefined sequence.", caption: "The same fixed steps, every time." },
   {
     id: "system",
     icon: BrainCircuit,
-    title: "An intelligent system",
-    line: "Understands context, works across tools, decides within defined boundaries and coordinates the larger process.",
-    caption: "Context in, coordinated work out, with people approving what matters.",
+    title: "An intelligent business workflow",
+    line: "Connects information, applications and people around a complete process.",
+    caption: "Information, applications and people connected around the whole process, with people approving what matters.",
   },
 ];
 
-const DIVISION = [
-  { label: "People", icon: Users },
-  { label: "AI", icon: Bot },
-  { label: "Software", icon: Code2 },
-  { label: "Data", icon: Database },
-  { label: "Knowledge", icon: BookOpen },
-  { label: "Infrastructure", icon: Server },
-];
+/** Icons for `automationAreas`, in order. */
+const AREA_ICONS: LucideIcon[] = [Filter, MessageCircle, Briefcase, BarChart3, BookOpen, Plug];
 
 const CYCLE_MS = 5600;
 
@@ -240,18 +237,19 @@ export function BeyondChatbots() {
   const stage = STAGES[active];
 
   return (
-    <Section className="overflow-hidden bg-gradient-to-b from-[#F1F2F3] via-[#F6F6F7] to-background dark:from-muted/40 dark:via-muted/20">
+    <Section className="overflow-hidden bg-background">
       {/* ambient motion */}
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-96 w-96 animate-float rounded-full bg-[#C7C9CC]/30 blur-3xl dark:bg-white/[0.04]" />
 
       <SectionHeading
-        title="Beyond chatbots. Beyond simple automation."
-        description="We build towards the intelligent system: one that understands context and coordinates work across your tools and people."
+        eyebrow="Beyond basic automation"
+        title="Move Beyond Individual Tools. Build Smarter Business Systems."
+        description="We look beyond isolated tasks to understand how work moves through your organisation."
       />
 
       <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:items-stretch">
         {/* Stage selector */}
-        <div role="tablist" aria-label="From chatbot to intelligent system" className="flex flex-col gap-3" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+        <div role="tablist" aria-label="From chatbot to intelligent business workflow" className="flex flex-col gap-3" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
           {STAGES.map((s, i) => {
             const on = i === active;
             return (
@@ -311,8 +309,8 @@ export function BeyondChatbots() {
             className="dark brand-panel relative isolate flex h-full min-h-[380px] flex-col overflow-hidden rounded-4xl text-snow ring-1 ring-white/10 md:min-h-[440px]"
           >
             <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:40px_40px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-            <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-steel/25 blur-3xl" />
-            <div aria-hidden className="absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-steel-soft/10 blur-3xl" />
+            <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+            <div aria-hidden className="absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
 
             <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-icon">
               <span className="inline-flex items-center gap-2">
@@ -352,27 +350,51 @@ export function BeyondChatbots() {
         </Reveal>
       </div>
 
-      {/* Division of work */}
-      <div className="mt-14 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      {/* What it can help with */}
+      <div className="mt-16">
         <Reveal>
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-            Not replacing every human decision. A better division of work, with each part doing what it does best.
-          </p>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-icon">Our AI automation solutions can help with</h3>
         </Reveal>
-        <StaggerGroup className="flex flex-wrap gap-2.5">
-          {DIVISION.map((item) => (
-            <motion.span
-              key={item.label}
-              variants={staggerItem}
-              whileHover={reduce ? undefined : { y: -3 }}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium transition-colors hover:border-steel/40"
-            >
-              <item.icon className="h-4 w-4 text-icon" aria-hidden />
-              {item.label}
-            </motion.span>
-          ))}
+        <StaggerGroup className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {automationAreas.map((area, i) => {
+            const Icon = AREA_ICONS[i] ?? Bot;
+            return (
+              <motion.div
+                key={area.title}
+                variants={staggerItem}
+                className="flex items-start gap-4 rounded-3xl border border-btn-border/50 bg-card/70 p-5 transition-colors hover:border-btn-border"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl icon-tile text-icon">
+                  <Icon className="h-4 w-4" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold">{area.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{area.description}</span>
+                </span>
+              </motion.div>
+            );
+          })}
         </StaggerGroup>
       </div>
+
+      {/* People in control */}
+      <Reveal className="mt-6">
+        <div className="flex flex-col gap-6 rounded-4xl bg-tint p-7 md:flex-row md:items-center md:justify-between md:p-9">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2 font-display text-xl font-semibold">
+              <ShieldCheck className="h-5 w-5 text-icon" aria-hidden /> Designed with people in control.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+              A reliable AI system needs more than a capable model. It needs the right information, permissions, integrations,
+              evaluation and monitoring. We consider these requirements from the beginning, including human approval for
+              sensitive or consequential actions.
+            </p>
+          </div>
+          <Button href="/contact?service=ai-automation#form" size="lg" className="shrink-0">
+            Let&apos;s Explore AI Automation <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </Button>
+        </div>
+      </Reveal>
     </Section>
   );
 }

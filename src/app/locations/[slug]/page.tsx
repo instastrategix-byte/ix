@@ -49,12 +49,14 @@ export default function LocationPage({ params }: Params) {
   const otherMarkets = markets.filter((m) => m.id !== page.market);
   const firstService = page.services[0]?.slug;
 
-  const workNote = market.teamBased ? "Team based in India" : "Remotely, in your time zone";
+  const workNote = market.teamBased ? "Team based in India" : "Remote, from our team in India";
   const howWeWork = [
     {
       icon: CalendarCheck,
-      title: `Calls in ${page.city} hours`,
-      description: "We agree meeting times that suit your time zone at kick-off, and keep to them.",
+      title: market.teamBased ? `Calls in ${page.city} hours` : "Meeting times agreed at kick-off",
+      description: market.teamBased
+        ? "We work on Indian Standard Time, so calls fit around your day."
+        : "We agree regular meeting times that work for both time zones at kick-off, and keep to them.",
     },
     {
       icon: LayoutDashboard,
@@ -66,7 +68,7 @@ export default function LocationPage({ params }: Params) {
       title: "Direct access to the people doing the work",
       description: market.teamBased
         ? "Our team is based in India. You speak directly to the strategists and specialists working on your account."
-        : `We work with ${page.city} businesses remotely. You speak directly to the strategists and specialists working on your account.`,
+        : `Our only office is in India, and we work with ${page.city} businesses remotely. You speak directly to the strategists and specialists working on your account.`,
     },
   ];
 
@@ -186,7 +188,7 @@ export default function LocationPage({ params }: Params) {
       </Section>
 
       {/* ---------- Services ---------- */}
-      <Section id="services" className="scroll-mt-32 bg-muted/30 py-16 md:py-24">
+      <Section id="services" className="scroll-mt-32 py-16 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading size="compact" eyebrow="Where we'd start" title={`Services for ${page.city} businesses`} />
           <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
@@ -234,7 +236,7 @@ export default function LocationPage({ params }: Params) {
             ))}
           </div>
           <Reveal>
-            <div className="relative h-full overflow-hidden rounded-4xl bg-foreground p-6 text-background md:p-7">
+            <div className="relative h-full overflow-hidden rounded-4xl bg-panel p-6 text-background md:p-7">
               <div aria-hidden className="absolute inset-0 bg-grid-dark bg-[size:28px_28px] opacity-20" />
               <div className="relative flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl icon-tile text-icon">
@@ -260,7 +262,7 @@ export default function LocationPage({ params }: Params) {
       </Section>
 
       {/* ---------- How we work together ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-24">
+      <Section className="py-16 md:py-24">
         <SectionHeading size="compact" eyebrow="Working together" title={`How we work with ${page.city} teams`} />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {howWeWork.map((h, i) => (
@@ -286,7 +288,7 @@ export default function LocationPage({ params }: Params) {
       </Section>
 
       {/* ---------- Other locations ---------- */}
-      <Section className="bg-muted/30 py-16 md:py-20">
+      <Section className="py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-xl font-semibold tracking-tight">Elsewhere in {market.inText}</h2>
