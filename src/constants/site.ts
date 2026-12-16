@@ -1,12 +1,19 @@
 import type { NavLink } from "@/types";
 
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://instastrategix.vercel.app").replace(/\/+$/, "");
+
 export const siteConfig = {
   name: "Instastrategix",
   tagline: "Digital Marketing & AI Automation",
   description:
     "Instastrategix is a premium digital marketing and AI automation agency. We craft SEO, high-converting websites, and intelligent automation that scale brands.",
-  url: "https://instastrategix.com",
-  ogImage: "https://instastrategix.com/og.png",
+  /**
+   * Canonical base URL (no trailing slash). Used for canonicals, JSON-LD,
+   * sitemap.xml and robots.txt. Set NEXT_PUBLIC_SITE_URL when a custom domain
+   * goes live; until then the Vercel URL is the live site.
+   */
+  url: SITE_URL,
+  ogImage: `${SITE_URL}/og.png`,
   email: "instastrategix@gmail.com",
   /** Office address (also used in Organization JSON-LD). */
   address: {

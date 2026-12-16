@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { pulseArticles } from "@/content/pulse";
 import { PULSE_FORMATS, categoryBySlug } from "@/content/pulse/taxonomy";
+import { siteConfig } from "@/constants/site";
 
 export const alt = "Digital Pulse story card";
 export const size = { width: 1200, height: 630 };
@@ -43,7 +44,7 @@ export default function Image({ params }: { params: { slug: string } }) {
           <svg width="220" height="40" viewBox="0 0 220 40">
             <path d="M0 20 H90 L100 20 L108 4 L118 36 L126 10 L132 26 L138 20 H220" stroke="#F5F5F4" strokeWidth="3" fill="none" />
           </svg>
-          instastrategix.com/digital-pulse
+          {`${new URL(siteConfig.url).host}/digital-pulse`}
         </div>
       </div>
     ),

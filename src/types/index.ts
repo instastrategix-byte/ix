@@ -68,15 +68,29 @@ export type Project = {
 
 export type CaseStudy = {
   slug: string;
-  title: string;
   client: string;
+  /** Short label for cards, e.g. "Platform · Branding". */
   category: string;
+  title: string;
   summary: string;
-  problem: string;
-  solution: string;
-  process: { title: string; description: string }[];
-  results: { value: string; label: string }[];
-  gallery: string[];
+  industry: string;
+  location: string;
+  /** Live site. */
+  url: string;
+  /** What Instastrategix did on the project. */
+  services: string[];
+  /** Platform/stack where it is evident from the live site. */
+  tech: string[];
+  challenge: string;
+  /** One entry per area of work. */
+  approach: { title: string; description: string }[];
+  /** Features and deliverables visible on the live site. */
+  delivered: string[];
+  images: {
+    desktop: string;
+    mobile: string;
+    sections: { src: string; caption: string }[];
+  };
 };
 
 export type PricingPlan = {
