@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, Check, Globe } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/page-hero";
@@ -59,14 +59,11 @@ export default function CaseStudyPage({ params }: Params) {
           >
             <ArrowLeft className="h-4 w-4" aria-hidden /> All case studies
           </Link>
-          <a
-            href={study.url}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center gap-1.5 rounded-full border border-btn-border px-4 py-2 text-sm font-medium transition-colors hover:bg-btn-border/10"
-          >
-            Visit {hostOf(study.url)} <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
+          {/* Live address shown as text only: the site links to our own pages, not to other websites. */}
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-btn-border/60 px-4 py-2 text-sm">
+            <Globe className="h-4 w-4 text-muted-foreground" aria-hidden />
+            Live at <span className="font-medium">{hostOf(study.url)}</span>
+          </p>
         </div>
 
         {/* Screenshots: desktop with the mobile view beside it */}

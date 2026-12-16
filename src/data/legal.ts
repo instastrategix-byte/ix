@@ -74,7 +74,7 @@ export const legalDocs: Record<string, LegalDoc> = {
       {
         heading: "Who we share information with",
         body: [
-          "Service providers that run the website for us: our hosting provider (Vercel) and the tools we use to receive and store form, booking and chat submissions. They may only use the information to provide their service to us.",
+          "Service providers that run the website for us: our hosting provider (Vercel), our database provider (Neon), which stores contact form enquiries, and the tools we use to receive and store booking and chat submissions. They may only use the information to provide their service to us.",
           "Google, for advertising as described above.",
           "Authorities, where the law requires us to.",
           "Some of these providers may process information outside your country, including in the United States.",

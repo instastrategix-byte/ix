@@ -54,6 +54,12 @@ import { article as emailMarketingAutomation } from "./articles/email-marketing-
 import { article as marketingFunnelsCustomerJourneys } from "./articles/marketing-funnels-customer-journeys";
 import { article as digitalMarketingMetrics } from "./articles/digital-marketing-metrics";
 import { article as sustainableOnlineGrowthStrategy } from "./articles/sustainable-online-growth-strategy";
+import { article as getMoreCustomersOnline } from "./articles/get-more-customers-online";
+import { article as seoVsGoogleAds } from "./articles/seo-vs-google-ads";
+import { article as websiteDevelopmentCost } from "./articles/website-development-cost";
+import { article as digitalMarketingStrategiesSmallBusiness } from "./articles/digital-marketing-strategies-small-business";
+import { article as websiteNotGeneratingLeads } from "./articles/website-not-generating-leads";
+import { article as improveGoogleSearchRankings } from "./articles/improve-google-search-rankings";
 
 export const articles: Article[] = [
   seoStrategyForBusinesses,
@@ -106,6 +112,12 @@ export const articles: Article[] = [
   marketingFunnelsCustomerJourneys,
   digitalMarketingMetrics,
   sustainableOnlineGrowthStrategy,
+  getMoreCustomersOnline,
+  seoVsGoogleAds,
+  websiteDevelopmentCost,
+  digitalMarketingStrategiesSmallBusiness,
+  websiteNotGeneratingLeads,
+  improveGoogleSearchRankings,
 ];
 
 export function getArticle(slug: string): Article | undefined {

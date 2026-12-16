@@ -6,7 +6,7 @@
  * - consentBootstrap: inline script that runs before adsbygoogle.js. It sets
  *   ad consent to "denied" by default in the EEA, UK and Switzerland, and to
  *   "granted" elsewhere, then applies any choice already saved by the cookie
- *   banner, and only then adds adsbygoogle.js. (A plain async <script> tag
+ *   banner, and only then adds adsbygoogle.js (never on the private /admin area). (A plain async <script> tag
  *   would be hoisted above this by React, so the order is not guaranteed.)
  *   AdSense reads these signals and serves non-personalised (limited) ads
  *   when consent is denied.
@@ -36,7 +36,7 @@ gtag('consent','default',${JSON.stringify(GRANTED)});
 try{var c=localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});
 if(c==='accepted')gtag('consent','update',${JSON.stringify(GRANTED)});
 else if(c==='declined')gtag('consent','update',${JSON.stringify(DENIED)});}catch(e){}
-var s=document.createElement('script');s.async=true;s.src=${JSON.stringify(ADSENSE_SRC)};s.crossOrigin='anonymous';document.head.appendChild(s);`;
+(function(){var p=location.pathname;if(p==='/admin'||p.indexOf('/admin/')===0)return;var s=document.createElement('script');s.async=true;s.src=${JSON.stringify(ADSENSE_SRC)};s.crossOrigin='anonymous';document.head.appendChild(s);})();`;
 
 type Gtag = (...args: unknown[]) => void;
 

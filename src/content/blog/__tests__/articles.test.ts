@@ -166,9 +166,9 @@ describe("library", () => {
     expect(dupes).toEqual([]);
   });
 
-  it("covers the full plan of 50 articles", () => {
+  it("covers the full plan of 56 articles", () => {
     const missing = catalog.filter((c) => !articles.some((a) => a.slug === c.slug)).map((c) => c.slug);
     expect(missing).toEqual([]);
-    expect(articles).toHaveLength(50);
+    expect(articles).toHaveLength(56);
   });
 });

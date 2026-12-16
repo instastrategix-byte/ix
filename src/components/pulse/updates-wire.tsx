@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, ExternalLink } from "lucide-react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import type { PulseUpdate } from "@/content/pulse/types";
 import { categoryBySlug } from "@/content/pulse/taxonomy";
 import { formatPulseDate } from "@/content/pulse/utils";
@@ -41,9 +41,9 @@ export function UpdatesWire({ updates, limit = 8, className }: { updates: PulseU
               <h3 className="mt-1 font-semibold leading-snug">{u.headline}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{u.summary}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-                <a href={u.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
-                  Source: {u.source.publisher} <ExternalLink className="h-3 w-3" aria-hidden />
-                </a>
+                <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                  Source: {u.source.publisher}
+                </span>
                 <span className="inline-flex items-center gap-1 text-muted-foreground" title={`Source confirmed by an editor on ${formatPulseDate(u.verifiedOn)}`}>
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Verified {formatPulseDate(u.verifiedOn, "short")}
                 </span>

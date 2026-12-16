@@ -7,7 +7,25 @@ import type { LegalDoc } from "@/data/legal";
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const linkClass = "text-foreground underline underline-offset-2 hover:text-btn-border";
 
-/** Renders "[label](url)" inside a paragraph as a link; everything else stays plain text. */
+/** "Google Ads Settings" + https://adssettings.google.com -> "Google Ads Settings (adssettings.google.com)". */
+function plainAddress(label: string, href: string): string {
+  let host = href;
+  try {
+    const u = new URL(href);
+    host = (u.host + (u.pathname === "/" ? "" : u.pathname)).replace(/^www\./, "").replace(/\/$/, "");
+  } catch {
+    /* keep href */
+  }
+  const bare = label.toLowerCase().replace(/^www\./, "");
+  return bare === host.toLowerCase() || bare.startsWith(host.toLowerCase()) ? label : `${label} (${host})`;
+}
+
+/**
+ * Renders "[label](url)" inside a paragraph. Our own pages (/path) and our
+ * email (mailto:) are links. Other websites are not linked: the label is shown
+ * with the address in plain text (e.g. "Google Ads Settings (adssettings.google.com)"),
+ * so visitors still know where to go, as Google's AdSense policy requires.
+ */
 function withLinks(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
@@ -20,15 +38,14 @@ function withLinks(text: string): ReactNode[] {
         <Link key={at} href={href} className={linkClass}>
           {label}
         </Link>
-      ) : (
-        <a
-          key={at}
-          href={href}
-          className={linkClass}
-          {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
+      ) : href.startsWith("mailto:") ? (
+        <a key={at} href={href} className={linkClass}>
           {label}
         </a>
+      ) : (
+        <span key={at} className="text-foreground">
+          {plainAddress(label, href)}
+        </span>
       ),
     );
     last = at + whole.length;

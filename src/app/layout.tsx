@@ -13,6 +13,7 @@ import { CookieBanner } from "@/components/layout/cookie-banner";
 import { ADSENSE_CLIENT, consentBootstrap } from "@/lib/ads";
 import { GTM_NOSCRIPT_SRC, gtmSnippet } from "@/lib/gtm";
 import { GtmPageView } from "@/components/analytics/gtm-page-view";
+import { PublicOnly } from "@/components/layout/public-only";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const sora = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -62,13 +63,18 @@ export default function RootLayout({
             >
               Skip to content
             </a>
-            <Navbar />
+            <PublicOnly>
+              <Navbar />
+            </PublicOnly>
             <main id="main" className="relative min-h-screen">
               {children}
             </main>
-            <Footer />
-            <FloatingActions />
-            <CookieBanner />
+            {/* Hidden on /admin: the private area gets no site chrome, chat or cookie banner. */}
+            <PublicOnly>
+              <Footer />
+              <FloatingActions />
+              <CookieBanner />
+            </PublicOnly>
           </LenisProvider>
         </ThemeProvider>
       </body>

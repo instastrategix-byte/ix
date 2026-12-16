@@ -99,7 +99,7 @@ export default async function PulseStoryPage({ params }: Params) {
     author: { "@type": "Organization", name: author.name, url: `${siteConfig.url}${author.url}` },
     publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     isPartOf: { "@type": "CollectionPage", name: "Digital Pulse", url: `${siteConfig.url}/digital-pulse` },
-    citation: article.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: s.publisher })),
+    citation: article.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, publisher: s.publisher })),
   };
 
   return (
@@ -213,6 +213,23 @@ export default async function PulseStoryPage({ params }: Params) {
             </div>
 
             <ArticleBody blocks={article.body} />
+
+            <section aria-labelledby="sources" className="mt-14 border-t border-border pt-8">
+              <h2 id="sources" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <BookOpen className="h-4 w-4" aria-hidden /> Sources
+              </h2>
+              <ol className="mt-5 space-y-3 text-sm">
+                {article.sources.map((s, i) => (
+                  <li key={`${s.url}-${i}`} className="flex gap-3">
+                    <span className="w-5 shrink-0 tabular-nums text-muted-foreground">{i + 1}.</span>
+                    <span>
+                      <cite className="font-medium not-italic text-foreground">{s.title}</cite>
+                      <span className="text-muted-foreground"> — {s.publisher}{s.date ? `, ${s.date}` : ""}{s.kind === "primary" ? " (primary source)" : ""}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
             {article.faqs && article.faqs.length > 0 && (
               <section aria-labelledby="faq" className="mt-16">

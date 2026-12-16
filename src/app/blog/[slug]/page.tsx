@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, Clock, ExternalLink, RefreshCw, Sparkles, Wrench, Briefcase } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, Clock, RefreshCw, Sparkles, Wrench, Briefcase } from "lucide-react";
 import { articles, getArticle } from "@/content/blog";
 import { editorialAuthor } from "@/content/blog/authors";
 import { readingTime, tableOfContents } from "@/content/blog/utils";
@@ -94,7 +94,7 @@ export default function BlogPostPage({ params }: Params) {
     image: siteConfig.ogImage,
     author: { "@type": "Organization", name: editorialAuthor.name, url: `${siteConfig.url}${editorialAuthor.url}` },
     publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    citation: article.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: s.publisher })),
+    citation: article.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, publisher: s.publisher })),
   };
 
   return (
@@ -235,17 +235,14 @@ export default function BlogPostPage({ params }: Params) {
 
             <section aria-labelledby="sources" className="mt-14 border-t border-border pt-8">
               <h2 id="sources" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                <BookOpen className="h-4 w-4" /> Sources and further reading
+                <BookOpen className="h-4 w-4" /> Sources
               </h2>
               <ol className="mt-5 space-y-3 text-sm">
                 {article.sources.map((s, i) => (
                   <li key={s.url} className="flex gap-3">
                     <span className="w-5 shrink-0 tabular-nums text-muted-foreground">{i + 1}.</span>
                     <span>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
-                        {s.title}
-                        <ExternalLink className="ml-1 inline h-3 w-3 align-baseline" aria-hidden />
-                      </a>
+                      <cite className="font-medium not-italic text-foreground">{s.title}</cite>
                       <span className="text-muted-foreground"> — {s.publisher}{s.date ? `, ${s.date}` : ""}</span>
                     </span>
                   </li>
