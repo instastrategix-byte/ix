@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Case Studies",
   path: "/case-studies",
   description:
-    "Deep dives into how Instastrategix drove measurable growth — the problem, the solution, and the results.",
+    "Client projects by Instastrategix: branding, website design and development, SEO and social media for ELVORA, the Indo-American Business Chamber and Arts Of Finance.",
 });
 
 export default function CaseStudiesPage() {
@@ -19,19 +19,19 @@ export default function CaseStudiesPage() {
     <>
       <PageHero
         eyebrow="Case studies"
-        title="Real problems, measurable results"
-        description="No vanity metrics. Each story walks through the challenge, what we built, and the numbers that moved."
+        title="Work we have designed, built and grown"
+        description="Real client projects, each with the challenge, what we did and what went live. Open any project to see the live site."
       />
       <Section className="pt-4">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((study, i) => (
-            <Reveal key={study.slug} delay={i * 0.05}>
+            <Reveal key={study.slug} delay={i * 0.05} className="h-full">
               <CaseStudyCard study={study} />
             </Reveal>
           ))}
         </div>
       </Section>
-      <CTA title="Want results like these for your brand?" />
+      <CTA title="Have a project like these in mind?" />
     </>
   );
 }
