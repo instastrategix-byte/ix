@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   path: "/portfolio",
   description:
-    "Explore our most successful projects — websites, AI automation, SEO, branding, and ecommerce work that moved real revenue.",
+    "Client work by Instastrategix: branding, website design and development, SEO and social media for ELVORA, the Indo-American Business Chamber and Arts Of Finance.",
 });
 
 export default function PortfolioPage() {
@@ -16,8 +16,8 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Explore our most successful projects"
-        description="A selection of the brands we've scaled across web, SEO, AI automation, and ecommerce. Every project is tied to a measurable outcome."
+        title="Our client work"
+        description="Websites, branding, SEO and social media we have delivered for real clients. Open a project for the full case study."
       />
       <PortfolioGallery />
       <CTA title="Imagine your project on this page." />

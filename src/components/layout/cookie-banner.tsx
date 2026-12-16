@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-
-const STORAGE_KEY = "instastrategix.cookie-consent";
+import { CONSENT_STORAGE_KEY as STORAGE_KEY, OPEN_COOKIE_SETTINGS_EVENT, updateAdConsent } from "@/lib/ads";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -16,6 +15,10 @@ export function CookieBanner() {
     } catch {
       setVisible(true);
     }
+    // Footer "Cookie settings" link reopens the banner so a choice can be changed.
+    const reopen = () => setVisible(true);
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen);
   }, []);
 
   function decide(value: "accepted" | "declined") {
@@ -24,6 +27,7 @@ export function CookieBanner() {
     } catch {
       /* ignore */
     }
+    updateAdConsent(value);
     setVisible(false);
   }
 
@@ -40,7 +44,8 @@ export function CookieBanner() {
         >
           <div className="glass-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
-              We use cookies to improve your experience. See our{" "}
+              We use cookies to run the site and, with Google AdSense, to show and measure ads. Accept to allow
+              personalised ads, or decline for non-personalised ads only. See our{" "}
               <Link href="/cookies" className="underline underline-offset-2 hover:text-foreground">
                 Cookie Policy
               </Link>

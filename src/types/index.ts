@@ -58,12 +58,14 @@ export type TeamMember = {
 };
 
 export type Project = {
+  /** Case-study slug: the card links to /case-studies/<slug>. */
   slug: string;
   title: string;
-  category: string;
+  /** Filter groups the project appears under. */
+  categories: string[];
   summary: string;
   tags: string[];
-  year: string;
+  image: string;
 };
 
 export type CaseStudy = {

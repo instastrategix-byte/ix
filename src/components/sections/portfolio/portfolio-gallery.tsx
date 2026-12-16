@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function PortfolioGallery() {
   const [active, setActive] = useState("All");
   const filtered =
-    active === "All" ? projects : projects.filter((p) => p.category === active);
+    active === "All" ? projects : projects.filter((p) => p.categories.includes(active));
 
   return (
     <Section className="pt-4">
@@ -33,7 +33,7 @@ export function PortfolioGallery() {
 
       {filtered.length === 0 ? (
         <div className="mt-16 rounded-4xl border border-dashed border-border py-24 text-center text-muted-foreground">
-          No projects in this category yet — check back soon.
+          No projects in this category yet.
         </div>
       ) : (
         <motion.div layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

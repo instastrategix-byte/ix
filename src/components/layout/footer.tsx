@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { socialLinks } from "@/components/shared/social-links";
+import { CookieSettingsLink } from "@/components/layout/cookie-settings-link";
 import { Container } from "@/components/ui/container";
 import { footerNav, legalNav, siteConfig } from "@/constants/site";
 
@@ -102,6 +103,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsLink className="transition-colors hover:text-foreground" />
+            </li>
           </ul>
         </div>
       </Container>
